@@ -25,10 +25,12 @@ function SyncedLabel({
   return (
     <Stack
       direction="column"
-      alignItems="center"
-      alignContent="center"
-      justifyContent="center"
       spacing={0.25}
+      sx={{
+        alignItems: "center",
+        alignContent: "center",
+        justifyContent: "center",
+      }}
     >
       {isLoading && !currentBlockNumber ? (
         <>

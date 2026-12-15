@@ -39,7 +39,10 @@ function ConfigServiceUrlSelector({
   const [inputValue, setInputValue] = useState<string>("");
 
   return (
-    <Box maxWidth={320} marginTop={4} marginBottom={2} component={Paper}>
+    <Box
+      component={Paper}
+      sx={{ maxWidth: 320, marginTop: 4, marginBottom: 2 }}
+    >
       <Autocomplete
         id="config-service-url-input"
         freeSolo
@@ -59,7 +62,10 @@ function ConfigServiceUrlSelector({
           <TextField
             {...params}
             label="Config Service Url"
-            InputLabelProps={{ shrink: true }}
+            slotProps={{
+              ...params.slotProps,
+              inputLabel: { ...params.slotProps.inputLabel, shrink: true },
+            }}
           />
         )}
         // options

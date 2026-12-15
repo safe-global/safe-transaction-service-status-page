@@ -16,6 +16,13 @@ import Loader from "src/components/loader/Loader";
 import useApi from "src/hooks/useApi";
 import ChainStatusRow from "src/components/chain-status-table/ChainStatusRow";
 
+const headerWithInfoIconSx = {
+  display: "flex",
+  alignItems: "center",
+  gap: 0.5,
+  whiteSpace: "nowrap",
+};
+
 type StatusTableProps = {
   configServiceUrl: string;
 };
@@ -49,24 +56,14 @@ function ChainStatusTable({ configServiceUrl }: StatusTableProps) {
             <TableCell align="center">MasterCopies Block</TableCell>
             <TableCell align="center">
               <Tooltip title="ERC20 indexer takes care of tracking ERC20 & ERC721 token transfers">
-                <Box
-                  display="flex"
-                  alignItems="center"
-                  gap={0.5}
-                  whiteSpace="nowrap"
-                >
+                <Box sx={headerWithInfoIconSx}>
                   <InfoOutlinedIcon fontSize="small" /> ERC20 Synced
                 </Box>
               </Tooltip>
             </TableCell>
             <TableCell align="center">
               <Tooltip title="MasterCopies indexer takes care of anything related with the Safe (transactions executed, owners changed...)">
-                <Box
-                  display="flex"
-                  alignItems="center"
-                  gap={0.5}
-                  whiteSpace="nowrap"
-                >
+                <Box sx={headerWithInfoIconSx}>
                   <InfoOutlinedIcon fontSize="small" /> MasterCopies Synced
                 </Box>
               </Tooltip>
