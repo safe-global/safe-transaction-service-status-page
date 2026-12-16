@@ -55,10 +55,9 @@ function BlockLabel({
   return (
     <Stack
       direction="column"
-      alignItems="center"
-      justifyContent="center"
       component="span"
       spacing={0.3}
+      sx={{ alignItems: "center", justifyContent: "center" }}
     >
       {blockNumber ? (
         <>
@@ -69,14 +68,13 @@ function BlockLabel({
               rel="noopener"
               underline="hover"
               color="inherit"
-              fontSize="small"
+              sx={{ fontSize: "small" }}
             >
               <Stack
                 direction="row"
-                alignItems="center"
-                justifyContent="center"
                 component="span"
                 spacing={0.5}
+                sx={{ alignItems: "center", justifyContent: "center" }}
               >
                 <ViewInArRoundedIcon fontSize="small" />
 

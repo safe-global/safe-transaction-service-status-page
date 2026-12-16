@@ -16,11 +16,9 @@ function Loader({ isLoading, loadingText, minHeight }: LoaderProps) {
   return (
     <Stack
       direction="column"
-      alignItems="center"
-      justifyContent="center"
       spacing={2}
       component="div"
-      minHeight={minHeight}
+      sx={{ alignItems: "center", justifyContent: "center", minHeight }}
     >
       <CircularProgress />
       <div>{loadingText}</div>

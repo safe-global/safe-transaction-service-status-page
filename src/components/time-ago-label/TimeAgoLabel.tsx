@@ -4,7 +4,7 @@ import Typography from "@mui/material/Typography";
 const REFRESH_TIME = 1_000; // 1 sec
 
 function TimeAgoLabel({ blockTimestamp }: { blockTimestamp: number }) {
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState(() => Date.now());
 
   // refresh time every second
   useEffect(() => {

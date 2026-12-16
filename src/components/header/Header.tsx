@@ -27,10 +27,8 @@ function Header({ switchThemeMode, isDarkTheme }: HeaderProps) {
 
           {/* Navigation links */}
           <Box
-            flexGrow={1}
-            display="flex"
             component="nav"
-            justifyContent="flex-end"
+            sx={{ flexGrow: 1, display: "flex", justifyContent: "flex-end" }}
           >
             <NavList>
               {/* Github Link */}

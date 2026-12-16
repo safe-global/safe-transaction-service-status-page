@@ -14,7 +14,7 @@ function ChainLogo({ chainName, logoUri }: ChainLogoProps) {
   const onLoadLogoImg = () => setShowChainLogo(true);
 
   return (
-    <Container direction="row" alignItems="center" justifyContent="center">
+    <Container direction="row">
       <PlaceholderImage
         showChainLogo={showChainLogo}
         variant="circular"
@@ -36,6 +36,8 @@ export default ChainLogo;
 const Container = styled(Stack)`
   position: relative;
   height: 24px;
+  align-items: center;
+  justify-content: center;
 `;
 
 const PlaceholderImage = styled(Skeleton, {

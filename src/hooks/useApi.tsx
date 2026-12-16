@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback, useRef } from "react";
+import { useEffect, useState } from "react";
 import PollingManager from "src/utils/pollingManager";
 
 type apiCallParam<T> = (signal: AbortSignal) => Promise<T>;
@@ -8,62 +8,64 @@ type useApiHookReturnValue<T> = {
   data?: T;
 };
 
+type ApiResponse<T> = {
+  apiCall: apiCallParam<T>;
+  data?: T;
+};
+
 function useApi<T>(
   apiCall: apiCallParam<T>,
   pollingTime?: number,
 ): useApiHookReturnValue<T> {
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [data, setData] = useState<T>();
-  const taskIdRef = useRef<string | undefined>(undefined);
-
-  const stableApiCall = useCallback(apiCall, [apiCall]);
+  const [latestApiResponse, setLatestApiResponse] = useState<ApiResponse<T>>();
 
   useEffect(() => {
-    const taskId = `api-task-${Date.now()}-${Math.random()}`;
-    taskIdRef.current = taskId;
+    // Aborted calls and removed PollingManager tasks still settle after cleanup;
+    // their result must not overwrite the response of the current apiCall
+    let isEffectActive = true;
 
-    const onSuccess = (result: T) => {
-      setData(result);
-      setIsLoading(false);
+    const onSuccess = (data: T) => {
+      if (isEffectActive) {
+        setLatestApiResponse({ apiCall, data });
+      }
     };
 
     const onError = (error: unknown) => {
-      console.warn("API call failed:", error);
-      setData(undefined);
-      setIsLoading(false);
+      if (isEffectActive) {
+        console.warn("API call failed:", error);
+        setLatestApiResponse({ apiCall, data: undefined });
+      }
     };
 
     if (pollingTime) {
       // Use polling manager for rate-limited polling
-      PollingManager.addTask(
-        taskId,
-        stableApiCall,
-        onSuccess,
-        onError,
-        pollingTime,
-      );
-    } else {
-      // For non-polling requests, execute immediately
-      setIsLoading(true);
-      const abortController = new AbortController();
-
-      stableApiCall(abortController.signal).then(onSuccess).catch(onError);
+      const taskId = `api-task-${Date.now()}-${Math.random()}`;
+      PollingManager.addTask(taskId, apiCall, onSuccess, onError, pollingTime);
 
       return () => {
-        abortController.abort();
+        isEffectActive = false;
+        PollingManager.removeTask(taskId);
       };
     }
 
+    // For non-polling requests, execute immediately
+    const abortController = new AbortController();
+    apiCall(abortController.signal).then(onSuccess).catch(onError);
+
     return () => {
-      if (taskIdRef.current) {
-        PollingManager.removeTask(taskIdRef.current);
-      }
+      isEffectActive = false;
+      abortController.abort();
     };
-  }, [stableApiCall, pollingTime]);
+  }, [apiCall, pollingTime]);
+
+  // Polling keeps showing the last data while a new apiCall loads
+  const isLoading =
+    !latestApiResponse ||
+    (!pollingTime && latestApiResponse.apiCall !== apiCall);
 
   return {
     isLoading,
-    data,
+    data: latestApiResponse?.data,
   };
 }
 
