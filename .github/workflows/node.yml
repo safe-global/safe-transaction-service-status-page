@@ -24,8 +24,8 @@ jobs:
           cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: pnpm exec prettier --check src/
-      - run: pnpm exec eslint src/
+      - run: pnpm format:check
+      - run: pnpm lint
       - run: pnpm test
 
   release:
