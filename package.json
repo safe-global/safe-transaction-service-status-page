@@ -38,7 +38,7 @@
     "axios": "^1.22.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "viem": "^2.58.10"
+    "viem": "^2.58.13"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
